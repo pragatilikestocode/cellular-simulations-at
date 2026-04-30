@@ -1,0 +1,295 @@
+/* =============================================
+   CELLULAR AUTOMATA VISUALIZER — STYLESHEET
+   Theory of Computation Project
+   ============================================= */
+
+/* --- Reset & Base --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f4ff;
+  color: #0a1628;
+  min-height: 100vh;
+}
+
+/* --- Header --- */
+header {
+  background: #0a1f5c;
+  border-bottom: 3px solid #1a3a8f;
+  padding: 20px 40px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+header .subtitle {
+  font-size: 14px;
+  color: #8aaee0;
+  margin-top: 4px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* --- Main Layout --- */
+main {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* --- Tabs --- */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.tab {
+  padding: 10px 24px;
+  border: 1.5px solid #b0c4e8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #4a6fa5;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  border-color: #1a3a8f;
+  color: #0a1f5c;
+}
+
+.tab.active {
+  background: #0a1f5c;
+  color: #ffffff;
+  border-color: #0a1f5c;
+}
+
+/* --- Sections --- */
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+/* --- Theory Box --- */
+.theory-box {
+  background: #ffffff;
+  border-left: 4px solid #1a3a8f;
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  color: #4a6fa5;
+  margin-bottom: 20px;
+  line-height: 1.6;
+  box-shadow: 0 1px 4px rgba(10,31,92,0.07);
+}
+
+.theory-box strong {
+  color: #0a1f5c;
+}
+
+.theory-box em {
+  color: #1a3a8f;
+}
+
+/* --- Pattern Bar --- */
+.pattern-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.pattern-bar .label {
+  font-size: 13px;
+  color: #4a6fa5;
+}
+
+.pattern-bar button {
+  padding: 6px 14px;
+  background: #ffffff;
+  border: 1.5px solid #b0c4e8;
+  border-radius: 6px;
+  color: #1a3a8f;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pattern-bar button:hover {
+  border-color: #0a1f5c;
+  background: #e8eefa;
+  color: #0a1f5c;
+}
+
+/* --- Controls Bar --- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.controls button {
+  padding: 8px 20px;
+  border: 1.5px solid #b0c4e8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1a3a8f;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.controls button:hover {
+  background: #e8eefa;
+}
+
+.controls button:active {
+  transform: scale(0.97);
+}
+
+/* Navy blue play button */
+.btn-primary {
+  background: #0a1f5c !important;
+  border-color: #1a3a8f !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: #1a3a8f !important;
+}
+
+/* RED for Clear / Reset */
+.btn-danger {
+  border-color: #cc1f1a !important;
+  color: #cc1f1a !important;
+  background: #fff !important;
+}
+
+.btn-danger:hover {
+  background: rgba(204, 31, 26, 0.08) !important;
+}
+
+/* --- Speed Control --- */
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 13px;
+  color: #4a6fa5;
+}
+
+.speed-control input[type="range"] {
+  width: 100px;
+  accent-color: #0a1f5c;
+}
+
+/* --- Canvas --- */
+canvas {
+  display: block;
+  border: 1.5px solid #b0c4e8;
+  border-radius: 10px;
+  cursor: crosshair;
+  width: 100%;
+  background: #f8faff;
+}
+
+/* --- Info Bar --- */
+.info-bar {
+  display: flex;
+  gap: 20px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #7a9abf;
+  flex-wrap: wrap;
+}
+
+.info-bar strong {
+  color: #0a1f5c;
+}
+
+.info-bar .hint {
+  margin-left: auto;
+  font-style: italic;
+  color: #a0b8d8;
+}
+
+/* --- Rule 110 Display --- */
+.rule-table-label {
+  font-size: 13px;
+  color: #4a6fa5;
+  margin-bottom: 10px;
+}
+
+.rule-display {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.rule-card {
+  background: #ffffff;
+  border: 1.5px solid #b0c4e8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: center;
+  font-family: monospace;
+  min-width: 60px;
+  box-shadow: 0 1px 3px rgba(10,31,92,0.06);
+}
+
+.rule-card .pattern {
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #0a1f5c;
+}
+
+.rule-card .arrow {
+  font-size: 12px;
+  color: #a0b8d8;
+  margin: 4px 0;
+}
+
+.rule-card .output {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.rule-card .output.alive {
+  color: #0a1f5c;
+}
+
+.rule-card .output.dead {
+  color: #c0d0e8;
+}
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: #a0b8d8;
+  border-top: 1px solid #d0e0f0;
+  margin-top: 40px;
+}

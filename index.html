@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cellular Automata Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Cellular Automata Visualizer</h1>
+    <p class="subtitle"></p>
+  </header>
+
+  <main>
+    <!-- TAB BUTTONS -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('gol')">
+        Conway's Game of Life (2D)
+      </button>
+      <button class="tab" onclick="switchTab('r110')">
+        Rule 110 (1D)
+      </button>
+    </div>
+
+    <!-- ======================== -->
+    <!--   GAME OF LIFE SECTION   -->
+    <!-- ======================== -->
+    <section id="tab-gol" class="section active">
+
+    
+
+      <!-- Pattern loader buttons -->
+      <div class="pattern-bar">
+        <span class="label">Load pattern:</span>
+        <button onclick="loadPattern('glider')">Glider</button>
+        <button onclick="loadPattern('blinker')">Blinker</button>
+        <button onclick="loadPattern('beacon')">Beacon</button>
+        <button onclick="loadPattern('pulsar')">Pulsar</button>
+        <button onclick="loadPattern('gosper')">Gosper Gun</button>
+        <button onclick="loadPattern('random')">Random</button>
+      </div>
+
+      <!-- Simulation controls -->
+      <div class="controls">
+        <button id="gol-play-btn" class="btn-primary" onclick="toggleGOL()">▶ Play</button>
+        <button onclick="stepGOL()">Step</button>
+        <button class="btn-danger" onclick="clearGOL()">Clear</button>
+        <div class="speed-control">
+          <label>Speed:</label>
+          <input type="range" id="gol-speed" min="1" max="30" value="10"
+                 oninput="onGOLSpeedChange(this.value)" />
+          <span id="gol-speed-val">10</span>/s
+        </div>
+      </div>
+
+      <!-- The main grid canvas -->
+      <canvas id="gol-canvas" width="800" height="500"></canvas>
+
+      <!-- Stats bar -->
+      <div class="info-bar">
+        <span>Generation: <strong id="gol-gen">0</strong></span>
+        <span>Alive cells: <strong id="gol-alive">0</strong></span>
+        <span class="hint">Click or drag on the grid to draw cells</span>
+      </div>
+
+    </section>
+
+    <!-- ======================== -->
+    <!--    RULE 110 SECTION       -->
+    <!-- ======================== -->
+    <section id="tab-r110" class="section">
+
+    
+
+      <!-- Rule 110 lookup table display -->
+      <div class="rule-table-label">Rule 110 — Transition Function (all 8 neighbourhood patterns):</div>
+      <div id="rule-display" class="rule-display"></div>
+
+      <!-- Simulation controls -->
+      <div class="controls">
+        <button id="r110-play-btn" class="btn-primary" onclick="toggleR110()">▶ Play</button>
+        <button onclick="stepR110()">Step</button>
+        <button class="btn-danger" onclick="clearR110()">Reset</button>
+        <div class="speed-control">
+          <label>Speed:</label>
+          <input type="range" id="r110-speed" min="1" max="20" value="6"
+                 oninput="onR110SpeedChange(this.value)" />
+          <span id="r110-speed-val">6</span>/s
+        </div>
+      </div>
+
+      <!-- The 1D evolution canvas -->
+      <canvas id="r110-canvas" width="800" height="500"></canvas>
+
+      <!-- Stats bar -->
+      <div class="info-bar">
+        <span>Generation: <strong id="r110-gen">0</strong></span>
+        <span class="hint">Click cells in the top row to set initial state</span>
+      </div>
+
+    </section>
+  </main>
+
+
+
+  <!-- Load our JavaScript files -->
+  <script src="gol.js"></script>
+  <script src="rule110.js"></script>
+  <script src="main.js"></script>
+
+</body>
+</html>
